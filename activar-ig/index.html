@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activá tu cartel · Clickstar</title>
+<style>
+  :root{--azul:#0B63E6;--azul-osc:#0B2A5B;--fondo:#F2F6FF;--borde:#DCE6F7;--txt:#16233F;--gris:#5E6B85;--ok:#12A150;--err:#D93025;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  .demo{width:100%;background:#FFE08A;color:#5A4300;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+  .wrap{width:100%;max-width:460px;padding:22px 18px 40px}
+  .logo{display:block;width:190px;margin:6px auto 18px;mix-blend-mode:multiply}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:24px 20px;box-shadow:0 8px 30px rgba(11,42,91,.07)}
+  .pill{display:inline-block;background:#E6EFFE;color:var(--azul);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:25px;line-height:1.2;color:var(--azul-osc);margin-bottom:8px}
+  p.sub{color:var(--gris);font-size:15px;line-height:1.45;margin-bottom:20px}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input{width:100%;font-size:17px;padding:14px;border:1.5px solid var(--borde);border-radius:12px;background:#fff;color:var(--txt);outline:none}
+  input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(11,99,230,.15)}
+  button,a.btn{font:inherit;cursor:pointer}
+  .btn{display:block;width:100%;margin-top:20px;background:var(--azul);color:#fff;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;text-align:center;text-decoration:none}
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{opacity:.55}
+  .btn.sec{background:#fff;color:var(--azul);border:1.5px solid var(--azul);margin-top:12px}
+  .link{background:none;border:0;color:var(--gris);font-weight:600;font-size:15px;margin-top:16px;width:100%;text-align:center}
+  .box{background:var(--fondo);border:1px solid var(--borde);border-radius:14px;padding:14px;margin:6px 0 4px}
+  .box b{display:block;font-size:19px;color:var(--azul-osc);word-break:break-all}
+  .box span{font-size:14px;color:var(--gris)}
+  .aviso{font-size:13px;color:var(--gris);line-height:1.4;margin-top:14px}
+  .ico{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px}
+  .ico.ok{background:#E3F6EB;color:var(--ok)} .ico.lock{background:#EEF1F7;color:var(--gris)} .ico.err{background:#FDE7E5;color:var(--err)}
+  .center{text-align:center}
+  .err-msg{color:var(--err);font-size:14px;margin-top:10px;display:none}
+  .foot{margin-top:22px;text-align:center;font-size:13px;color:var(--gris)}
+  .hide{display:none!important}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:g .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes g{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="demo hide" id="demoBar">MODO DEMO · no se guarda nada</div>
+
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="Clickstar">
+
+  <section class="card hide" id="s-user">
+    <span class="pill">Cartel N.º <span class="idTxt"></span></span>
+    <h1>Activá tu cartel</h1>
+    <p class="sub">Escribí tu usuario de Instagram. Tus clientes lo escanean y van directo a tu perfil.</p>
+    <label for="usuario">Tu usuario de Instagram</label>
+    <input id="usuario" type="text" placeholder="@tunegocio" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <p class="aviso" style="margin-top:6px">También podés pegar el link de tu perfil.</p>
+    <p class="err-msg" id="e-user"></p>
+    <button class="btn" id="bSeguir">Continuar</button>
+  </section>
+
+  <section class="card hide" id="s-conf">
+    <h1>Confirmá tu perfil</h1>
+    <p class="sub">Tu cartel va a llevar a este Instagram:</p>
+    <div class="box"><b id="cUser"></b><span>instagram.com/<span id="cUser2"></span></span></div>
+    <a class="btn sec" id="bVer" href="#" target="_blank" rel="noopener">Ver mi perfil en Instagram</a>
+    <p class="aviso">Tocá el botón de arriba y fijate que sea tu perfil. Después volvé acá y activá.</p>
+    <p class="aviso">⚠️ Una vez que confirmes, <b>no se puede cambiar desde acá</b>. Si te equivocás, escribinos y lo corregimos.</p>
+    <p class="err-msg" id="e-conf"></p>
+    <button class="btn" id="bConf">Sí, es mi perfil · Activar</button>
+    <button class="link" id="bVolver">← Cambiar usuario</button>
+  </section>
+
+  <section class="card center hide" id="s-ok">
+    <div class="ico ok">✓</div>
+    <h1>¡Tu cartel está activo!</h1>
+    <p class="sub">Desde ahora, cuando alguien escanee el código o apoye el celular en el cartel, va directo a <b id="okUser"></b> en Instagram.</p>
+    <p class="aviso">Ya podés usar tu cartel. Gracias por confiar en Clickstar.</p>
+  </section>
+
+  <section class="card center hide" id="s-lock">
+    <div class="ico lock">🔒</div>
+    <h1>Este cartel ya está activado</h1>
+    <p class="sub">Ya quedó configurado. Si necesitás cambiarlo, escribinos por WhatsApp y lo resolvemos.</p>
+    <a class="btn" href="https://wa.me/5492235318319">Escribir por WhatsApp</a>
+  </section>
+
+  <section class="card center hide" id="s-err">
+    <div class="ico err">!</div>
+    <h1>No pudimos abrir este cartel</h1>
+    <p class="sub">El link está incompleto. Escaneá de nuevo el QR del cartel, o escribinos y te ayudamos.</p>
+    <a class="btn" href="https://wa.me/5492235318319">Escribir por WhatsApp</a>
+  </section>
+
+  <p class="foot">Hecho por <b>Clickstar</b></p>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyw5mgCdl5pbvvJmBDtsNAj6kY_lhE1QLJuf6o6c4O6vB2biHyRNeWrg0F6QiOeIZV0gA/exec";
+const qs = new URLSearchParams(location.search);
+const DEMO = qs.get("demo") === "1";
+const CARTEL = (qs.get("id") || "").replace(/\D/g, "");
+function $(id){ return document.getElementById(id); }
+if (DEMO) $("demoBar").classList.remove("hide");
+document.querySelectorAll(".idTxt").forEach(e => e.textContent = CARTEL || "—");
+
+const screens = ["s-user","s-conf","s-ok","s-lock","s-err"];
+function ir(id){ screens.forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0,0); }
+function msg(id, t){ const e=$(id); e.textContent=t; e.style.display=t?"block":"none"; }
+function cargando(btn, on, txt){ btn.disabled=on; if(on){btn.dataset.t=btn.innerHTML; btn.innerHTML='<span class="spin"></span>'+txt;} else if(btn.dataset.t){btn.innerHTML=btn.dataset.t;} }
+
+async function llamar(accion, datos){
+  if (DEMO) return new Promise(ok => setTimeout(() => ok(accion==="estado" ? {estado:"pendiente"} : {ok:true}), 500));
+  const r = await fetch(API_URL + "?" + new URLSearchParams({accion, id:CARTEL, ...datos}), {cache:"no-store"});
+  return r.json();
+}
+
+// Saca el usuario de lo que escriba: @usuario, usuario, o link del perfil
+const RESERVADOS = /^(p|reel|reels|tv|stories|explore|accounts|direct|about|share|s)$/i;
+function sacarUsuario(t){
+  t = String(t||"").trim();
+  const m = t.match(/instagram\.com\/([^\/?#\s]+)/i) || t.match(/instagr\.am\/([^\/?#\s]+)/i);
+  let u = m ? m[1] : t.replace(/^@+/, "").split(/[\/?#\s]/)[0];
+  u = u.replace(/^@+/, "");
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(u) || RESERVADOS.test(u) || /^\.|\.$|\.\./.test(u)) return null;
+  return u;
+}
+
+let usuario = null;
+
+(async function inicio(){
+  if (!CARTEL) return ir("s-err");
+  try {
+    const r = await llamar("estado", {});
+    if (r.estado === "invalido") return ir("s-err");
+    if (r.estado && r.estado !== "pendiente") return ir("s-lock");
+  } catch(e){}
+  ir("s-user");
+})();
+
+$("bSeguir").onclick = function(){
+  const u = sacarUsuario($("usuario").value);
+  if (!u) return msg("e-user","No pudimos leer ese usuario. Escribilo como @tunegocio o pegá el link de tu perfil.");
+  msg("e-user",""); usuario = u;
+  $("cUser").textContent = "@" + u; $("cUser2").textContent = u;
+  $("bVer").href = "https://www.instagram.com/" + u + "/";
+  msg("e-conf",""); ir("s-conf");
+};
+$("usuario").onkeydown = e => { if(e.key==="Enter") $("bSeguir").click(); };
+$("bVolver").onclick = () => ir("s-user");
+
+$("bConf").onclick = async function(){
+  msg("e-conf",""); cargando(this,true,"Activando…");
+  try {
+    const r = await llamar("activar_ig", {usuario});
+    if (r.error === "ya_activado") return ir("s-lock");
+    if (!r.ok) throw new Error();
+    $("okUser").textContent = "@" + usuario;
+    ir("s-ok");
+  } catch(e){ msg("e-conf","No pudimos activar el cartel. Probá de nuevo en un momento."); }
+  cargando(this,false);
+};
+</script>
+</body>
+</html>
